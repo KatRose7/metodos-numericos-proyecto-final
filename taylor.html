@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aproximación de Taylor</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+<header>
+  <h1>Aproximación de Taylor</h1>
+  <p>Aplicación al crecimiento de una inversión con interés continuo</p>
+</header>
+
+<main class="content">
+  <a href="index.html" style="color:#00d8ff;text-decoration:none;">← Volver al menú principal</a>
+
+  <section class="section-box">
+    <h2>PROBLEMA</h2>
+    <p>
+      Imaginemos que una persona invierte <strong>1000 USD</strong> en una plataforma financiera
+      (por ejemplo, un protocolo DeFi o un fondo de inversión) que ofrece una tasa de rendimiento
+      del <strong>7% anual</strong> con capitalización continua.
+    </p>
+    <p>
+      El monto de dinero en función del tiempo se modela con la función:
+    </p>
+    <p style="margin-left:1rem;">
+      A(t) = A<sub>0</sub> · e<sup>r·t</sup>
+    </p>
+    <p>
+      donde:
+    </p>
+    <ul>
+      <li>A<sub>0</sub> es el capital inicial (1000 USD),</li>
+      <li>r es la tasa de interés anual (0.07),</li>
+      <li>t es el tiempo en años.</li>
+    </ul>
+    <p>
+      Para conocer el monto después de un año, necesitamos calcular:
+    </p>
+    <p style="margin-left:1rem;">
+      A(1) = 1000 · e<sup>0.07</sup>
+    </p>
+    <p>
+      El problema práctico es que, sin calculadora científica, el valor de <strong>e<sup>0.07</sup></strong>
+      no es tan sencillo de obtener directamente. El <strong>método de Taylor</strong> permite aproximar este valor
+      usando solo sumas, multiplicaciones y potencias, lo cual es útil en contextos donde se requiere estimar
+      rápidamente el resultado o implementar el cálculo en dispositivos con recursos limitados.
+    </p>
+  </section>
+
+  <section class="section-box">
+    <h2>Cómo se soluciona con el método de Taylor</h2>
+
+    <ol>
+      <li>
+        <strong>Elegimos la función:</strong><br>
+        La función que queremos aproximar es:
+        <span style="margin-left:1rem;display:block;">f(t) = e<sup>t</sup></span>
+      </li>
+
+      <li>
+        <strong>Elegimos el punto de expansión t₀:</strong><br>
+        Se toma <strong>t₀ = 0</strong> porque las derivadas de e<sup>t</sup> evaluadas en 0 son muy simples:
+        <ul>
+          <li>f(0) = 1</li>
+          <li>f'(0) = 1</li>
+          <li>f''(0) = 1</li>
+          <li>f'''(0) = 1</li>
+          <li>…</li>
+        </ul>
+      </li>
+
+      <li>
+        <strong>Construimos el polinomio de Taylor de grado 3 alrededor de t₀ = 0:</strong><br>
+        <p style="margin-left:1rem;">
+          T₃(t) = 1 + t + t²/2! + t³/3!
+        </p>
+      </li>
+
+      <li>
+        <strong>Evaluamos en t = 0.07:</strong><br>
+        <ul>
+          <li>t = 0.07</li>
+          <li>t² = 0.07² = 0.0049</li>
+          <li>t³ = 0.07³ ≈ 0.000343</li>
+        </ul>
+        <p style="margin-left:1rem;">
+          T₃(0.07) ≈ 1 + 0.07 + 0.0049/2 + 0.000343/6
+        </p>
+        <p style="margin-left:1rem;">
+          T₃(0.07) ≈ 1 + 0.07 + 0.00245 + 0.000057 ≈ <strong>1.072507</strong>
+        </p>
+      </li>
+
+      <li>
+        <strong>Comparamos con el valor real de e<sup>0.07</sup>:</strong><br>
+        Con una calculadora, e<sup>0.07</sup> ≈ 1.072508.  
+        El error absoluto es del orden de 10⁻⁶, es decir,
+        la aproximación es <strong>muy precisa</strong>.
+      </li>
+
+      <li>
+        <strong>Interpretación financiera:</strong><br>
+        El monto aproximado después de 1 año es:
+        <p style="margin-left:1rem;">
+          A(1) ≈ 1000 · 1.072507 ≈ <strong>1072.51 USD</strong>
+        </p>
+        Es decir, la inversión gana alrededor de 72.5 USD en un año, usando solo el polinomio de Taylor
+        de grado 3 para aproximar e<sup>0.07</sup>.
+      </li>
+    </ol>
+  </section>
+
+  <section class="section-box">
+    <h2>Calculadora interactiva de Taylor</h2>
+    <p>
+      A continuación puedes cambiar la función, el punto de expansión, el grado del polinomio y el punto
+      a evaluar para analizar distintos escenarios similares (finanzas, física, crecimiento poblacional, etc.).
+    </p>
+
+    <div id="taylor-app"></div>
+  </section>
+</main>
+
+</body>
+</html>

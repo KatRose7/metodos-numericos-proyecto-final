@@ -1,0 +1,161 @@
+/* ------------------------------- */
+/*   TEMA OSCURO ESTILO PREMIUM    */
+/* ------------------------------- */
+
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass2: rgba(255, 255, 255, 0.1);
+  --primary: #00d8ff;
+  --primary-glow: rgba(0, 216, 255, 0.4);
+  --text: #f0f6fc;
+  --muted: #8b949e;
+  --radius: 18px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.4);
+  --blur: blur(14px);
+}
+
+/* ------------------------------- */
+/*        ESTILO GLOBAL           */
+/* ------------------------------- */
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0d1117 0%, #000 90%);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ------------------------------- */
+/*            HEADER               */
+/* ------------------------------- */
+
+header {
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--glass);
+  border-bottom: 1px solid var(--glass2);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ------------------------------- */
+/*            MENU CARDS           */
+/* ------------------------------- */
+
+.menu {
+  display: grid;
+  gap: 25px;
+  padding: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  padding: 25px;
+  text-decoration: none;
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid var(--glass2);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--blur);
+  color: var(--text);
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, var(--primary-glow), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 0.25;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: var(--primary);
+}
+
+/* ------------------------------- */
+/*           CONTENIDO             */
+/* ------------------------------- */
+
+.content {
+  max-width: 900px;
+  margin: auto;
+  padding: 35px;
+}
+
+.section-box {
+  padding: 20px;
+  background: var(--glass2);
+  border-radius: var(--radius);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass);
+  margin-bottom: 25px;
+  box-shadow: var(--shadow);
+}
+
+input, select {
+  padding: 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--glass2);
+  background: #0d1117;
+  color: var(--text);
+  width: 100%;
+}
+
+button {
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  box-shadow: var(--shadow);
+  transition: 0.25s ease;
+}
+
+button:hover {
+  filter: brightness(1.2);
+  transform: translateY(-3px);
+}
+
+.result {
+  padding: 15px;
+  background: #0d1117;
+  border-radius: var(--radius);
+  margin-top: 20px;
+  border: 1px solid var(--glass2);
+}
+
+canvas {
+  margin-top: 20px;
+  background: #0d1117;
+  border-radius: var(--radius);
+  padding: 10px;
+}

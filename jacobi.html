@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Método de Jacobi</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+<header>
+  <h1>Método de Jacobi</h1>
+  <p>Aplicación al equilibrio de niveles en tres tanques interconectados</p>
+</header>
+
+<main class="content">
+  <a href="index.html" style="color:#00d8ff;text-decoration:none;">← Volver al menú principal</a>
+
+  <section class="section-box">
+    <h2>PROBLEMA</h2>
+    <p>
+      Consideremos <strong>tres tanques de agua</strong> interconectados entre sí. Cada tanque:
+    </p>
+    <ul>
+      <li>Recibe flujo de los otros dos tanques,</li>
+      <li>Envía flujo hacia otros tanques,</li>
+      <li>Y puede tener un aporte externo de agua (por ejemplo, desde una bomba).</li>
+    </ul>
+    <p>
+      En el <strong>estado de equilibrio</strong>, el caudal que entra en cada tanque es igual al caudal que sale.
+      Este balance se puede modelar mediante un sistema de ecuaciones lineales:
+    </p>
+    <p style="margin-left:1rem;">
+      A · x = b
+    </p>
+    <p>
+      donde:
+    </p>
+    <ul>
+      <li>x = (x₁, x₂, x₃) contiene los niveles (o variables de equilibrio) de cada tanque,</li>
+      <li>A es una matriz que describe cómo se conectan los tanques entre sí,</li>
+      <li>b representa los aportes externos.</li>
+    </ul>
+    <p>
+      En problemas reales de <strong>ingeniería hidráulica</strong>, redes de flujo o incluso
+      en <strong>circuitos eléctricos</strong>, este tipo de sistemas puede tener muchas ecuaciones.
+      En esos casos, los métodos iterativos como <strong>Jacobi</strong> son muy útiles porque permiten
+      encontrar soluciones aproximadas de forma numérica.
+    </p>
+  </section>
+
+  <section class="section-box">
+    <h2>Ejemplo práctico y pasos del método</h2>
+
+    <p>
+      En este proyecto trabajamos con el siguiente sistema lineal (ya cargado por defecto en la parte interactiva):
+    </p>
+
+    <p style="margin-left:1rem;">
+      10x₁ − x₂ + 2x₃ = 6<br>
+      x₁ + 11x₂ − x₃ = 7<br>
+      2x₁ + x₂ + 9x₃ = 8
+    </p>
+
+    <p>
+      Este sistema puede interpretarse como tres ecuaciones de balance, una por cada tanque.
+      Los coeficientes indican cuánto influye cada variable sobre las demás.
+    </p>
+
+    <h3>Paso a paso del método de Jacobi</h3>
+
+    <ol>
+      <li>
+        <strong>Despejar cada variable:</strong><br>
+        Reescribimos cada ecuación despejando x<sub>i</sub>:
+        <ul>
+          <li>x₁ = (6 + x₂ − 2x₃) / 10</li>
+          <li>x₂ = (7 − x₁ + x₃) / 11</li>
+          <li>x₃ = (8 − 2x₁ − x₂) / 9</li>
+        </ul>
+        Estas expresiones son las que se usarán una y otra vez para actualizar los valores.
+      </li>
+
+      <li>
+        <strong>Elegir un vector inicial:</strong><br>
+        Tomamos como aproximación inicial:
+        <span style="margin-left:1rem;display:block;">x<sup>(0)</sup> = (0, 0, 0)</span>
+        Es decir, empezamos “sin información” y dejamos que el método vaya corrigiendo los valores.
+      </li>
+
+      <li>
+        <strong>Primera iteración (k = 1):</strong><br>
+        Usando x<sup>(0)</sup> en las fórmulas:
+        <ul>
+          <li>x₁<sup>(1)</sup> = (6 + 0 − 0) / 10 = 0.6</li>
+          <li>x₂<sup>(1)</sup> = (7 − 0 + 0) / 11 ≈ 0.63636</li>
+          <li>x₃<sup>(1)</sup> = (8 − 0 − 0) / 9 ≈ 0.88889</li>
+        </ul>
+        <p style="margin-left:1rem;">
+          x<sup>(1)</sup> ≈ (0.60000, 0.63636, 0.88889)
+        </p>
+      </li>
+
+      <li>
+        <strong>Segunda iteración (k = 2):</strong><br>
+        Ahora usamos x<sup>(1)</sup>:
+        <ul>
+          <li>x₁<sup>(2)</sup> ≈ (6 + 0.63636 − 2·0.88889) / 10 ≈ 0.48586</li>
+          <li>x₂<sup>(2)</sup> ≈ (7 − 0.6 + 0.88889) / 11 ≈ 0.66263</li>
+          <li>x₃<sup>(2)</sup> ≈ (8 − 2·0.6 − 0.63636) / 9 ≈ 0.68485</li>
+        </ul>
+        <p style="margin-left:1rem;">
+          x<sup>(2)</sup> ≈ (0.48586, 0.66263, 0.68485)
+        </p>
+      </li>
+
+      <li>
+        <strong>Iterar hasta que el cambio sea pequeño:</strong><br>
+        El método continúa generando x<sup>(3)</sup>, x<sup>(4)</sup>, etc.  
+        En cada paso se mide el cambio máximo entre x<sup>(k+1)</sup> y x<sup>(k)</sup>.
+        Cuando este cambio es menor que una tolerancia (por ejemplo 0.0001),
+        se considera que el método ha convergido.
+      </li>
+
+      <li>
+        <strong>Solución aproximada final:</strong><br>
+        Después de varias iteraciones, la solución aproximada se acerca a:
+        <p style="margin-left:1rem;">
+          x₁ ≈ 0.5253, x₂ ≈ 0.6522, x₃ ≈ 0.6997
+        </p>
+        Estos valores representan los “niveles de equilibrio” de cada tanque en el modelo.
+      </li>
+    </ol>
+
+    <p>
+      En un gráfico de error por iteración, normalmente se ve cómo la curva desciende
+      a medida que aumentan las iteraciones, mostrando visualmente la convergencia del método de Jacobi.
+    </p>
+  </section>
+
+  <section class="section-box">
+    <h2> Resolución numérica con Jacobi</h2>
+    <p>
+      En la sección interactiva puedes modificar la matriz A y el vector b para
+      simular otros sistemas físicos o de ingeniería, y observar cómo Jacobi aproxima
+      la solución paso a paso.
+    </p>
+
+    <div id="jacobi-app"></div>
+  </section>
+</main>
+
+</body>
+</html>
+
